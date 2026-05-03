@@ -1,33 +1,25 @@
-'use client';
-import { useEffect, useState } from 'react';
-import Counter from './Counter';
+"use client"
+import { useEffect, useState } from "react"
 
-export default function CounterUp({ count }) {
-  const [inViewport, setInViewport] = useState(false);
-
-  const handleScroll = () => {
-    const elements = document.getElementsByClassName('odometer');
-    if (elements.length > 0) {
-      const element = elements[0];
-      const rect = element.getBoundingClientRect();
-      const isInViewport = rect.top >= 0 && rect.bottom <= window.innerHeight;
-      if (isInViewport && !inViewport) {
-        setInViewport(true);
-      }
-    }
-  };
+export default function CounterUp({ count, time = 2000 }) {
+  const [currentCount, setCurrentCount] = useState(0)
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-  return (
-    <>
-      <span className="odometer">
-        {inViewport && <Counter end={count} duration={20} />}
-      </span>
-    </>
-  );
+    const increment = count / (time / 16)
+    let current = 0
+
+    const timer = setInterval(() => {
+      current += increment
+      if (current >= count) {
+        setCurrentCount(count)
+        clearInterval(timer)
+      } else {
+        setCurrentCount(Math.floor(current))
+      }
+    }, 16)
+
+    return () => clearInterval(timer)
+  }, [count, time])
+
+  return <span>{currentCount}</span>
 }

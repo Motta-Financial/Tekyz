@@ -1,57 +1,33 @@
-'use client';
-import Link from 'next/link';
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-
-const swiperOptions = {
-  modules: [Autoplay, Pagination, Navigation],
-  spaceBetween: 0,
-  effect: 'fade',
-  loop: true,
-  autoplay: {
-    delay: 6000,
-  },
-};
+"use client"
+import Link from "next/link"
 
 export default function HeroSlider() {
   return (
-    <>
-      <Swiper {...swiperOptions}>
-        <SwiperSlide className="swiper-slide slider__single">
-          <div
-            className="slider__bg"
-            data-background="/assets/img/slider/slider_bg01.jpg"
-          />
-          <div className="container">
-            <div className="row">
-              <div className="col-lg-6">
-                <div className="slider__content">
-                  <span className="sub-title">
-                    We Are Experts In This Field
-                  </span>
-                  <h2 className="title">
-                    "No need to worry, my accountant handles that."
-                  </h2>
-                  <p>
-                    Our CPAs are among the industry's top professionals, ready
-                    to help you, your family, clients, or business achieve your
-                    financial goals.
-                  </p>
-                  <Link href="/" className="btn mr-10">
-                    Get Started Now
-                  </Link>
-                  <Link href="/" className="btn border-btn">
-                    Browse All Services
-                  </Link>
-                </div>
-              </div>
-            </div>
+    <div className="relative bg-gradient-to-br from-blue-900 to-blue-700 text-white py-32">
+      <div className="container mx-auto px-4">
+        <div className="max-w-3xl">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6">We Are Experts In This Field</h1>
+          <p className="text-2xl mb-4">"No need to worry, my accountant handles that."</p>
+          <p className="text-lg mb-8">
+            Our CPAs are among the industry's top professionals, ready to help you, your family, clients, or business
+            achieve your financial goals.
+          </p>
+          <div className="flex gap-4">
+            <Link
+              href="#contact"
+              className="bg-white text-blue-900 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100"
+            >
+              Get Started Now
+            </Link>
+            <Link
+              href="#services"
+              className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-900"
+            >
+              Browse All Services
+            </Link>
           </div>
-          <div className="slider__shape">
-            <img src="/assets/img/slider/slider_shape01.png" alt="" />
-          </div>
-        </SwiperSlide>
-      </Swiper>
-    </>
-  );
+        </div>
+      </div>
+    </div>
+  )
 }

@@ -1,51 +1,50 @@
 export default function Callback1() {
   return (
-    <>
-      <section className="call-back-area">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-6">
-              <div className="call-back-content">
-                <div className="section-title white-title mb-10 tg-heading-subheading animation-style3">
-                  <h2 className="title tg-element-title">How can we help?</h2>
-                </div>
-                <p>
-                  Tell us more about your accounting needs and we will get in
-                  touch as soon as possible to find out how we can support them.
-                </p>
-              </div>
-            </div>
-            <div className="col-lg-6">
-              <div className="call-back-form">
-                <form action="#">
-                  <div className="row">
-                    <div className="col-md-6">
-                      <div className="form-grp">
-                        <input type="text" placeholder="Name *" />
-                      </div>
-                    </div>
-                    <div className="col-md-6">
-                      <div className="form-grp">
-                        <input type="email" placeholder="E-mail *" />
-                      </div>
-                    </div>
-                    <div className="col-md-6">
-                      <div className="form-grp">
-                        <input type="number" placeholder="Phone *" />
-                      </div>
-                    </div>
-                    <div className="col-md-6">
-                      <button type="submit" className="btn">
-                        Send Now
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              </div>
-            </div>
+    <section id="contact" className="py-20 bg-gray-50">
+      <div className="container mx-auto px-4">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-4xl font-bold mb-4">How can we help?</h2>
+            <p className="text-lg text-gray-600">
+              Tell us more about your accounting needs and we will get in touch as soon as possible to find out how we
+              can support them.
+            </p>
           </div>
+
+          <form className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6">
+              <input
+                type="text"
+                placeholder="Your Name"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+              />
+              <input
+                type="email"
+                placeholder="Your Email"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+              />
+            </div>
+            <input
+              type="text"
+              placeholder="Subject"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+            />
+            <textarea
+              placeholder="Your Message"
+              rows={6}
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600"
+            ></textarea>
+            <div className="text-center">
+              <button
+                type="submit"
+                className="bg-blue-600 text-white px-12 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+              >
+                Send Now
+              </button>
+            </div>
+          </form>
         </div>
-      </section>
-    </>
-  );
+      </div>
+    </section>
+  )
 }
